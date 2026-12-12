@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño mundo para ti</title>
+<style>
+:root{--rose:#f3dce4;--rose2:#fff2f5;--wine:#754354;--ink:#604750;--cream:#fffaf6;--gold:#c9a27d;--shadow:0 12px 35px #80546518}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff8fa,#fffaf5);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer;border:0}
+header{min-height:92vh;display:grid;place-items:center;text-align:center;padding:35px 18px;position:relative;overflow:hidden;background:radial-gradient(circle at 10% 15%,#f4dce5 0 8%,transparent 8.5%),radial-gradient(circle at 90% 80%,#f2e5d9 0 9%,transparent 9.5%),linear-gradient(135deg,#fff0f4,#fffaf5)}
+header:before,header:after{content:"✿";position:absolute;color:#d7aab9;opacity:.45;font-size:65px}
+header:before{left:7%;bottom:12%}header:after{right:8%;top:10%;font-size:48px}
+.hero{max-width:760px;position:relative;z-index:1}
+.eyebrow{font:11px Arial;letter-spacing:4px;text-transform:uppercase;color:#a77b8a}
+h1{font-size:clamp(40px,8vw,72px);font-weight:normal;color:var(--wine);margin:18px 0}
+.hero p{font-size:18px;line-height:1.8;max-width:660px;margin:0 auto 18px}
+.btn{background:var(--wine);color:white;padding:12px 20px;border-radius:30px;box-shadow:0 5px 15px #75435422;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#603544}
+.music{background:#987080;margin-top:10px}
+nav{position:sticky;top:0;z-index:4;background:#fffaf2ed;backdrop-filter:blur(9px);border-bottom:1px solid #f0e0e5;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px}
+nav a{font:12px Arial;color:var(--wine);text-decoration:none;padding:8px 10px;border-radius:20px}
+nav a:hover{background:var(--rose2)}
+main{max-width:1080px;margin:auto;padding:25px 17px 70px}
+section{margin:65px 0;scroll-margin-top:80px}
+h2{text-align:center;font-weight:normal;font-size:clamp(27px,5vw,36px);color:var(--wine);margin:0 0 10px}
+.sub{text-align:center;line-height:1.7;color:#987d87;max-width:680px;margin:0 auto 27px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.photo{background:#fff;padding:10px 10px 15px;border-radius:13px;box-shadow:var(--shadow);transform:rotate(var(--tilt,0deg))}
+.photo img{width:100%;height:245px;object-fit:cover;border-radius:8px;background:#f7e9ed;display:block}
+.photo p{text-align:center;line-height:1.5;font-size:14px;margin:11px 3px 0}
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.note{background:#fff;border:1px solid #f0dce3;border-radius:13px;padding:20px 10px;min-height:112px;color:var(--wine);box-shadow:var(--shadow)}
+.note span{display:block;font-size:25px;margin-bottom:7px}
+.note-image{padding:9px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.note-image img{width:100%;height:190px;object-fit:contain;background:#fff7f9;border-radius:8px;display:block}
+.note-image .note-caption{font-size:14px;color:var(--wine)}
+.panel{background:#fff;border:1px solid #f0dfe3;border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);max-width:850px;margin:auto}
+.letter{font-size:16px;line-height:1.95;white-space:pre-line}
+.sign{text-align:right;color:var(--wine);font-style:italic;margin-top:20px}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.game-card{background:#fff;border:1px solid #f0dfe3;border-radius:16px;padding:20px;box-shadow:var(--shadow);text-align:center}
+.game-card h3{font-weight:normal;color:var(--wine);font-size:22px;margin:4px 0 10px}
+.game-card p{line-height:1.6;font-size:14px;min-height:48px}
+.game-area{background:#fff7f9;border-radius:12px;padding:12px;margin:12px 0;min-height:100px}
+#heartArena{height:185px;position:relative;overflow:hidden}
+.heart{position:absolute;font-size:30px;background:transparent;padding:4px;animation:float 1.4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px) rotate(10deg)}}
+.quiz-option{display:block;width:100%;margin:7px 0;padding:10px;border-radius:20px;background:#f7e8ed;color:var(--wine)}
+.quiz-option:hover{background:#efd4df}
+.treasure{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:300px;margin:12px auto}
+.tile{aspect-ratio:1;border-radius:10px;background:#f1dce4;color:var(--wine);font-size:24px}
+.tile.opened{background:#fff5e9}
+.wish-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+input[type=text]{padding:12px 14px;border:1px solid #e9cdd7;border-radius:24px;min-width:0;flex:1;max-width:430px;font:14px Arial}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px}
+.wish{background:#fff5e9;border-radius:12px;padding:14px;text-align:center;line-height:1.5}
+.random-box{font-size:18px;line-height:1.7;text-align:center;background:#fff7f9;padding:24px;border-radius:14px;margin:15px 0}
+.modal{display:none;position:fixed;inset:0;background:#2c1720aa;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.modal-card{background:#fffaf8;max-width:570px;width:100%;padding:28px;border-radius:17px;line-height:1.8;max-height:82vh;overflow:auto}
+.modal-card h3{font-weight:normal;color:var(--wine);font-size:25px;margin-top:0}
+.close{display:block;margin:20px auto 0}
+footer{text-align:center;padding:35px 15px;color:#a1848d;font-size:13px}
+@media(max-width:600px){header{min-height:86vh}.hero p{font-size:16px}.photo img{height:220px}.note-image img{height:155px}nav{gap:2px}nav a{font-size:11px;padding:7px}.game-card p{min-height:0}}
+</style>
+</head>
+<body>
+<header id="inicio">
+ <div class="hero">
+  <div class="eyebrow">un rinconcito hecho con cariño</div>
+  <h1>Un pequeño mundo para ti</h1>
+  <p>Quería hacerte algo que reuniera recuerdos, cartitas, juegos y palabras que a veces me cuesta decir en voz alta. No tienes que responder nada ni sentir presión; solo quería compartirte este detalle.</p>
+  <button class="btn music" id="musicBtn">♫ Activar música</button>
+  <audio id="song" src="cancion.mp3" preload="none" loop></audio>
+ </div>
+</header>
+<nav>
+ <a href="#fotos">Fotitos</a><a href="#cartitas">Cartitas</a><a href="#juegos">Jueguitos</a><a href="#deseos">Deseos</a><a href="#mensajito">Sorpresa</a><a href="#carta">Carta</a>
+</nav>
+<main>
+<section id="fotos">
+ <h2>Un poquito de ti y de nosotras</h2>
+ <p class="sub">Fotografías que guardan detalles y momentos que significan mucho para mí.</p>
+ <h3 style="text-align:center;color:#987080;font-weight:normal">Tú, siendo tú</h3>
+ <div class="gallery" id="soloGallery"></div>
+ <h3 style="text-align:center;color:#987080;font-weight:normal;margin-top:35px">Nuestros recuerdos</h3>
+ <div class="gallery" id="togetherGallery"></div>
+</section>
+<section id="cartitas">
+ <h2>Ocho cartitas para ti</h2><p class="sub">Toca cada sobre para descubrir lo que guarda.</p>
+ <div class="note-grid" id="notes"></div>
+ <h3 style="text-align:center;color:#987080;font-weight:normal;margin:34px 0 16px">Notitas especiales</h3>
+ <div class="note-grid" id="specialNotes"></div>
+</section>
+<section id="juegos">
+ <h2>Un ratito para jugar</h2><p class="sub">Tres pequeñas sorpresas para que puedas entretenerte un momento.</p>
+ <div class="game-grid">
+  <div class="game-card"><h3>♡ Atrapa los corazoncitos</h3><p>Toca todos los corazones que puedas antes de que termine el tiempo.</p>
+   <div class="game-area"><div id="heartScore">Puntos: 0 · Tiempo: 20</div><div id="heartArena"></div></div>
+   <button class="btn" id="startHearts">Comenzar</button>
+  </div>
+  <div class="game-card"><h3>✿ ¿Cuánto recuerdas?</h3><p>Un mini cuestionario con preguntitas bonitas.</p>
+   <div class="game-area" id="quizArea"><strong id="question">¿Qué guarda esta página?</strong><div id="answers"></div><div id="quizFeedback"></div></div>
+   <button class="btn" id="nextQuiz">Empezar / Siguiente</button>
+  </div>
+  <div class="game-card"><h3>☆ Encuentra el tesorito</h3><p>Abre casillas hasta encontrar la estrellita escondida.</p>
+   <div class="game-area"><div id="treasureMsg">Hay una estrella escondida entre estas casillas.</div><div class="treasure" id="treasure"></div></div>
+   <button class="btn" id="resetTreasure">Mezclar casillas</button>
+  </div>
+ </div>
+</section>
+<section id="deseos">
+ <h2>La cajita de los deseos</h2><p class="sub">Puedes escribir un deseo bonito y dejarlo aquí. Se queda en esta página mientras esté abierta.</p>
+ <div class="panel">
+  <div class="wish-row"><input id="wishInput" type="text" maxlength="100" placeholder="Hoy deseo..."><button class="btn" id="addWish">Guardar deseo</button></div>
+  <div class="wishes" id="wishList"><div class="wish">Que tengas días tranquilos y motivos para sentirte orgullosa de ti. ♡</div><div class="wish">Que nunca te falten personas que te cuiden bonito. ✿</div></div>
+ </div>
+</section>
+<section id="mensajito">
+ <h2>Un mensajito al azar</h2><p class="sub">Presiona el botón y deja que salga una frasecita.</p>
+ <div class="panel"><div class="random-box" id="randomMessage">Hay personas que hacen especiales hasta los días más sencillos.</div><div style="text-align:center"><button class="btn" id="randomBtn">Dame otro mensajito ♡</button></div></div>
+</section>
+<section id="carta">
+ <h2>Lo que de verdad quería decirte</h2><p class="sub">Una carta escrita con sinceridad, sin esperar que unas palabras arreglen todo.</p>
+ <div class="panel letter">
+Quiero empezar diciéndote que lo siento. Perdón por las veces en las que mis palabras, mis actitudes o mi manera de reaccionar pudieron hacerte sentir mal. Perdón si no supe escucharte como necesitabas, si no entendí lo que estabas sintiendo o si hice que algo que debía ser bonito se volviera pesado para ti.
+
+He estado pensando en las cosas que pude hacer diferente y sé que no basta con decir que lo lamento. También tengo que reconocer mis errores sin buscar excusas, aceptar que mis acciones pueden tener consecuencias y entender que tú tienes tus propios sentimientos, límites y maneras de vivir las cosas. No quiero que sientas que tienes que explicarme mil veces algo para que yo lo tome en serio.
+
+Perdón si alguna vez te hice sentir poco valorada, si no te di la tranquilidad que merecías o si terminé haciendo que una conversación se volviera más difícil de lo que tenía que ser. No era lo que quería, pero sé que la intención no borra el efecto que algo puede tener. Me corresponde aprender de eso y demostrarlo con hechos.
+
+No quiero llenarte de promesas enormes que después se queden solamente en palabras. Quiero aprender a escuchar sin ponerme a la defensiva, pensar antes de hablar, comunicarme mejor y respetar tus tiempos. Quiero entender que querer a alguien también es cuidar la forma en la que la tratamos, incluso cuando estamos confundidas, sensibles o no sabemos cómo expresar lo que sentimos.
+
+También quiero que sepas que admiro muchas cosas de ti. Me encanta tu mirada, tu forma de ser, tus detalles y esas pequeñas cosas que quizá tú ni siquiera notas. Hay algo muy tuyo que hace que te recuerde con cariño. No tienes que ser perfecta, ni estar siempre bien, ni tener respuestas para todo para merecer amor y respeto. Ojalá nunca olvides lo valiosa que eres.
+
+Guardo con mucho cariño nuestras fotografías, nuestras conversaciones y los momentos que hemos compartido. Cada uno forma parte de una historia que para mí ha significado muchísimo. A veces son las cosas más sencillas las que más se quedan: una ocurrencia, una mirada, una tarde cualquiera o un instante que en ese momento parecía pequeño y después se convirtió en un recuerdo importante.
+
+A pesar de los momentos difíciles, quiero ser honesta con lo que siento: te quiero y todavía me importa lo que hemos construido. Me gustaría que pudiéramos estar bien, hablar con sinceridad y, si las dos lo queremos, encontrar una manera más bonita y sana de seguir compartiendo. Pero también entiendo que eso no depende solamente de mí y que no puedo pedirte que sientas o decidas algo solo porque yo lo deseo.
+
+No te escribo esto para presionarte, para pedirte una respuesta inmediata ni para hacerte sentir culpable si necesitas espacio. No quiero que esta página se convierta en una obligación. Tienes derecho a sentir lo que sientes, a tomarte tu tiempo y a decirme honestamente lo que necesitas. Quiero respetarlo, aunque a veces me cueste entenderlo todo de inmediato.
+
+Si algún día me das la oportunidad, me gustaría demostrarte con paciencia que puedo hacer las cosas mejor. Quiero que podamos hablar sin miedo, que ambas podamos expresar lo que nos duele y que también sepamos cuidar lo que nos hace felices. Quiero que exista tranquilidad, confianza, respeto y cariño; no solamente palabras bonitas, sino pequeños actos que lo demuestren día con día.
+
+Gracias por cada recuerdo, por cada momento y por todas esas cosas tuyas que se quedaron conmigo. Perdón por mis errores y por las veces en las que no supe hacerlo mejor. No espero que esta carta solucione todo ni que olvides lo que te haya dolido. Solo quería que supieras que reconozco lo que pasó, que me importa cómo te sientes y que mi cariño sigue aquí, sin exigirte nada a cambio.
+
+Ojalá con el tiempo mis acciones puedan hablar mejor que esta carta. Mientras tanto, quería dejarte este pequeño mundo como un detalle, con recuerdos, juegos y palabras que preparé pensando en ti. Espero que al recorrerlo encuentres aunque sea un momentito bonito.
+
+<div class="sign">Con cariño y con toda mi sinceridad. ♡</div>
+ </div>
+</section>
+</main>
+<footer>Un pequeño detalle, hecho con cariño · 11/06/24</footer>
+<div class="modal" id="modal"><div class="modal-card"><h3 id="modalTitle"></h3><div id="modalText"></div><button class="btn close" id="closeModal">Cerrar cartita</button></div></div>
+<script>
+const solo=[['foto1','Hay algo muy bonito en tu manera de ser.'],['foto5','Tienes una esencia que no se parece a la de nadie.'],['foto9','Tu mirada tiene una forma especial de quedarse en mi memoria.'],['foto10','Me encanta descubrir esos pequeños detalles que te hacen tú.'],['foto12','Hay una belleza muy tuya en esta fotografía.'],['foto13','Ojalá pudieras verte con un poquito de la admiración con la que te miro.'],['foto15','Eres mucho más especial de lo que a veces imaginas.']];
+const together=[['foto2','Un recuerdo que siempre voy a guardar con cariño.'],['foto3','Qué bonito coincidir y tener momentos como este.'],['foto4','Un pedacito de nuestra historia que me gusta recordar.'],['foto6','De esos instantes sencillos que terminan significando mucho.'],['foto7','Me alegra que este momento forme parte de nuestros recuerdos.'],['foto8','Una foto, un montón de sentimientos y un recuerdo bonito.'],['foto11','Gracias por este momento que ahora puedo volver a mirar.'],['foto14','Hay recuerdos que merecen un lugarcito especial.']];
+const exts=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+function photoCard(item,i){let [name,caption]=item,card=document.createElement('div');card.className='photo';card.style.setProperty('--tilt',((i%3)-1)*1+'deg');let img=document.createElement('img');img.alt=name;img.loading='lazy';let n=0;function attempt(){if(n<exts.length)img.src=name+'.'+exts[n++];else{img.style.display='none';let ph=document.createElement('div');ph.style.cssText='height:245px;background:#f7e9ed;border-radius:8px;display:grid;place-items:center;text-align:center;color:#a77b8a;padding:12px';ph.textContent='No se encontró '+name;card.insertBefore(ph,card.firstChild)}}img.onerror=attempt;attempt();let p=document.createElement('p');p.textContent=caption;card.append(img,p);return card}
+solo.forEach((x,i)=>document.getElementById('soloGallery').appendChild(photoCard(x,i)));together.forEach((x,i)=>document.getElementById('togetherGallery').appendChild(photoCard(x,i)));
+const letters=[['Una cosita que admiro','Admiro tu forma de ser y esos detalles que te hacen única. A veces quizá no encuentro las palabras exactas, pero hay muchas cosas de ti que valoro de corazón.'],['Gracias por los recuerdos','Gracias por los momentos que compartimos, por las conversaciones, las ocurrencias y hasta por las cosas más sencillas. Son recuerdos que guardo con cariño.'],['Sobre tus ojos','Hay algo en tu mirada que siempre me ha parecido especial. Es de esas cosas que puedo recordar incluso cuando no estás cerca.'],['Quiero escucharte','Quiero aprender a escucharte mejor, sin interrumpir, sin asumir lo que sientes y sin convertir todo en una discusión. Lo que tienes que decir importa.'],['Un perdón sincero','Perdón por las veces que no supe actuar de la mejor manera. No quiero justificar mis errores; quiero reconocerlos y aprender de ellos.'],['Sin presiones','No tienes que responder esta cartita ni sentirte obligada a nada. Solo quería dejarte algo bonito y respetar el espacio que necesites.'],['Lo que deseo','Deseo que nunca te falten motivos para sentirte querida, tranquila, respetada y orgullosa de ser quien eres.'],['En otra vida','Si existieran muchas vidas, creo que volvería a encontrar algo familiar en tus ojos. Hay miradas que se reconocen de una manera difícil de explicar.']];
+function openLetter(t,txt){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=txt;document.getElementById('modal').classList.add('open')}
+
+const noteExtensions=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+function findNoteImage(img,base,afterFail){
+ let idx=0;
+ function next(){
+  if(idx<noteExtensions.length){img.src=base+'.'+noteExtensions[idx++];}
+  else {img.style.display='none';if(afterFail)afterFail();}
+ }
+ img.onerror=next;next();
+}
+function addNoteImage(container,base,label,onOpen){
+ const b=document.createElement('button');b.className='note note-image';
+ const img=document.createElement('img');img.alt=label;img.loading='lazy';
+ findNoteImage(img,base,()=>{const fallback=document.createElement('div');fallback.style.cssText='height:150px;width:100%;display:grid;place-items:center;background:#fff7f9;border-radius:8px;color:#a77b8a';fallback.textContent='No se encontró '+base;b.insertBefore(fallback,b.firstChild)});
+ const caption=document.createElement('div');caption.className='note-caption';caption.textContent=label;
+ b.append(img,caption);b.onclick=onOpen;container.appendChild(b);
+}
+letters.forEach((l,i)=>addNoteImage(document.getElementById('notes'),'nota'+(i+1),'Abrir cartita '+(i+1),()=>openLetter(l[0],l[1])));
+const specials=[
+ ['notanutria','Notita nutria','Una notita especial para guardar con cariño.'],
+ ['notaojos','Notita de tus ojos','Hay algo en tu mirada que siempre voy a recordar con muchísimo cariño.'],
+ ['notaespecial','Notita especial','En otra vida, entre tantos rostros y tantos caminos, creo que volvería a reconocer tus ojos. No sé cómo explicarlo, pero hay algo en tu mirada que se me quedó guardado de una forma muy bonita. Y si alguna vez la vida nos hiciera coincidir de nuevo, me gustaría pensar que habría algo en mí que diría: eres tú.']
+];
+specials.forEach(([base,label,txt])=>addNoteImage(document.getElementById('specialNotes'),base,label,()=>openLetter(label,txt)));
+
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('open');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')};
+const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn');musicBtn.onclick=async()=>{try{if(song.paused){await song.play();musicBtn.textContent='♫ Pausar música'}else{song.pause();musicBtn.textContent='♫ Activar música'}}catch(e){musicBtn.textContent='Revisa que cancion.mp3 esté junto al HTML'}};
+let heartTimer=null,heartCount=0,seconds=20;const arena=document.getElementById('heartArena'),score=document.getElementById('heartScore');
+document.getElementById('startHearts').onclick=()=>{clearInterval(heartTimer);arena.innerHTML='';heartCount=0;seconds=20;score.textContent='Puntos: 0 · Tiempo: 20';document.getElementById('startHearts').disabled=true;let spawn=setInterval(()=>{let h=document.createElement('button');h.className='heart';h.textContent=['💗','💖','💕','♡'][Math.floor(Math.random()*4)];h.style.left=Math.random()*85+'%';h.style.top=Math.random()*75+'%';h.onclick=()=>{heartCount++;score.textContent='Puntos: '+heartCount+' · Tiempo: '+seconds;h.remove()};arena.appendChild(h);setTimeout(()=>h.remove(),1100)},430);heartTimer=setInterval(()=>{seconds--;score.textContent='Puntos: '+heartCount+' · Tiempo: '+seconds;if(seconds<=0){clearInterval(heartTimer);clearInterval(spawn);arena.innerHTML='<p>¡Terminaste! Conseguíste '+heartCount+' corazoncitos. ♡</p>';document.getElementById('startHearts').disabled=false}},1000)};
+const questions=[['¿Qué guarda esta página?',['Recuerdos y palabras','Una tarea de matemáticas','Una receta'],'Recuerdos y palabras'],['¿Qué botón activa la canción?',['El de música','El de deseos','Ninguno'],'El de música'],['¿Qué puedes dejar en la cajita?',['Un deseo','Una contraseña','Una dirección'],'Un deseo']];
+let qi=-1;function showQuiz(){qi=(qi+1)%questions.length;let q=questions[qi];document.getElementById('question').textContent=q[0];document.getElementById('quizFeedback').textContent='';let a=document.getElementById('answers');a.innerHTML='';q[1].forEach(opt=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=opt;b.onclick=()=>{document.getElementById('quizFeedback').textContent=opt===q[2]?'¡Correcto! ✿':'Casi, intenta con otra opción ♡'};a.appendChild(b)})}document.getElementById('nextQuiz').onclick=showQuiz;
+let treasureIndex=Math.floor(Math.random()*16),found=false;function setupTreasure(){treasureIndex=Math.floor(Math.random()*16);found=false;document.getElementById('treasureMsg').textContent='Hay una estrella escondida entre estas casillas.';let box=document.getElementById('treasure');box.innerHTML='';for(let i=0;i<16;i++){let b=document.createElement('button');b.className='tile';b.textContent='?';b.onclick=()=>{if(found||b.classList.contains('opened'))return;b.classList.add('opened');if(i===treasureIndex){b.textContent='⭐';found=true;document.getElementById('treasureMsg').textContent='¡Encontraste el tesorito! ♡'}else{b.textContent='·'}};box.appendChild(b)}}setupTreasure();document.getElementById('resetTreasure').onclick=setupTreasure;
+document.getElementById('addWish').onclick=()=>{let input=document.getElementById('wishInput'),v=input.value.trim();if(!v)return;let d=document.createElement('div');d.className='wish';d.textContent='♡ '+v;document.getElementById('wishList').appendChild(d);input.value=''};
+const messages=['Ojalá hoy encuentres un motivo pequeño para sonreír.','Tu forma de ser tiene detalles que merecen ser apreciados.','No olvides darte la misma paciencia que tienes con los demás.','Mereces tranquilidad, respeto y cariño bonito.','Hay recuerdos que se quedan guardados con mucho cariño.','Nunca dejes de reconocer lo valiosa que eres.','Que hoy te trate bonito la vida.'];document.getElementById('randomBtn').onclick=()=>{let el=document.getElementById('randomMessage'),next=messages[Math.floor(Math.random()*messages.length)];el.textContent=next};
+</script>
+</body>
+</html>
